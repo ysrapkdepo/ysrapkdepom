@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YSR APK Depo</title>
+  <meta name="description" content="En güncel Android APK sürümlerini doğrudan indirin." />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #eef2f7;
+      --text: #0f172a;
+      --muted: #526071;
+      --border: #e2e8f0;
+      --primary: #16a34a;
+      --primary-hover: #15803d;
+      --primary-soft: rgba(22, 163, 74, 0.12);
+      --warn-bg: rgba(234, 179, 8, 0.14);
+      --warn-text: #a16207;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --danger-text: #b91c1c;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-soft: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --primary: #22c55e;
+      --primary-hover: #16a34a;
+      --primary-soft: rgba(34, 197, 94, 0.15);
+      --warn-bg: rgba(250, 204, 21, 0.14);
+      --warn-text: #facc15;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --danger-text: #fca5a5;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover { border-color: var(--primary); }
+    .icon-btn:active { transform: scale(0.95); }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px 0 42px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus { border-color: var(--primary); }
+
+    .section-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 24px 0 10px 4px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .card.latest {
+      border: 1.5px solid var(--primary);
+      position: relative;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .release-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 650;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .badge.latest {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge.prerelease {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .notes {
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      overflow-wrap: anywhere;
+    }
+
+    .notes h4 { font-size: 0.95rem; margin: 8px 0 4px; }
+    .notes h4:first-child { margin-top: 0; }
+    .notes ul { padding-left: 18px; margin: 6px 0; }
+    .notes li { margin-bottom: 4px; }
+    .notes p { margin-bottom: 6px; }
+    .notes p:last-child, .notes ul:last-child { margin-bottom: 0; }
+    .notes code {
+      background: var(--surface);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.84em;
+    }
+    .notes a { color: var(--primary); text-decoration: none; }
+    .notes a:hover { text-decoration: underline; }
+
+    .apk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .apk-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .apk-info {
+      min-width: 0;
+      flex: 1 1 200px;
+    }
+
+    .apk-name {
+      font-weight: 650;
+      font-size: 0.94rem;
+      word-break: break-all;
+    }
+
+    .apk-stats {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 650;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.12s ease;
+      flex-shrink: 0;
+    }
+
+    .download-btn:hover { background: var(--primary-hover); }
+    .download-btn:active { transform: scale(0.97); }
+
+    @media (max-width: 520px) {
+      .download-btn { width: 100%; }
+    }
+
+    details.guide {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-top: 20px;
+    }
+
+    details.guide summary {
+      cursor: pointer;
+      font-weight: 650;
+      font-size: 0.95rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.guide summary::-webkit-details-marker { display: none; }
+    details.guide[open] summary .chev { transform: rotate(180deg); }
+    .chev { transition: transform 0.2s ease; color: var(--muted); }
+
+    .guide-steps {
+      margin-top: 12px;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .guide-steps li { margin-bottom: 6px; }
+
+    .state-box {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .state-box.error {
+      border-color: var(--danger-text);
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .state-box h3 { margin-bottom: 6px; font-size: 1.05rem; }
+    .state-box p { font-size: 0.9rem; opacity: 0.9; }
+
+    .skeleton {
+      height: 150px;
+      border-radius: var(--radius);
+      background: linear-gradient(90deg, var(--surface) 25%, var(--surface-soft) 50%, var(--surface) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--primary); text-decoration: none; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      z-index: 99;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 16V9a7 7 0 0 1 14 0v7"/>
+            <path d="M3 16h18v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2z"/>
+            <path d="M8 4 6 2"/><path d="M16 4l2-2"/>
+            <circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <h1 id="siteTitle">YSR APK Depo</h1>
+          <p id="siteSubtitle">Doğrudan APK İndirme Merkezi</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="refreshBtn" title="Sürümleri Yenile" aria-label="Sürümleri Yenile">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="shareBtn" title="Sayfayı Paylaş" aria-label="Sayfayı Paylaş">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="themeBtn" title="Tema Değiştir" aria-label="Tema Değiştir">
+          <svg id="themeIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input id="searchInput" class="search-input" type="search" placeholder="Sürüm, dosya adı veya notlarda ara..." autocomplete="off" />
+      </div>
+    </div>
+
+    <main id="appContent" aria-live="polite">
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+    </main>
+
+    <details class="guide">
+      <summary>
+        <span>Android telefonuma APK nasıl kurulur?</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+      </summary>
+      <ol class="guide-steps">
+        <li>Yukarıdaki yeşil <strong>APK İndir</strong> butonuna dokun ve dosyanın inmesini bekle.</li>
+        <li>İnen dosyaya dokun. Android güvenlik uyarısı verirse <strong>Ayarlar &gt; Bu kaynağa izin ver</strong> seçeneğini aç.</li>
+        <li>Google Play Protect uyarısı çıkarsa <strong>Yine de yükle</strong> seçeneğiyle kurulumu tamamla.</li>
+      </ol>
+    </details>
+
+    <footer id="footerInfo">GitHub Releases üzerinden otomatik güncellenir.</footer>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    // Kullanıcı bilgisi işlenmiştir. Hangi repoya yüklersen yükle GitHub Pages
+    // üzerinden otomatik algılar; yerel açılışta ysrapkdepo.github.io reposunu kullanır.
+    const CONFIG = {
+      owner: 'ysrapkdepo',
+      repo: 'ysrapkdepo.github.io',
+      siteTitle: 'YSR APK Depo',
+      siteSubtitle: 'Doğrudan APK İndirme Merkezi'
+    };
+
+    const CACHE_TTL_MS = 5 * 60 * 1000;
+    let allReleases = [];
+    let activeRepo = { owner: CONFIG.owner, repo: CONFIG.repo };
+
+    // --- Tema Yönetimi ---
+    const rootEl = document.documentElement;
+    const savedTheme = localStorage.getItem('apk_theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+    function applyTheme(theme) {
+      rootEl.setAttribute('data-theme', theme);
+      localStorage.setItem('apk_theme', theme);
+      const icon = document.getElementById('themeIcon');
+      icon.innerHTML = theme === 'dark'
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
+        : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+    }
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const current = rootEl.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    // --- Yardımcı Fonksiyonlar ---
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return '0 B';
+      const units = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+      return `${(bytes / Math.pow(1024, i)).toFixed(i >= 2 ? 1 : 0)} ${units[i]}`;
+    }
+
+    function formatDate(iso) {
+      try {
+        return new Intl.DateTimeFormat('tr-TR', {
+          day: 'numeric', month: 'short', year: 'numeric'
+        }).format(new Date(iso));
+      } catch {
+        return iso || '';
+      }
+    }
+
+    function renderInline(text) {
+      let s = escapeHtml(text);
+      s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+        '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+      return s;
+    }
+
+    function parseMarkdown(md) {
+      if (!md || !md.trim()) {
+        return '<p style="color:var(--muted)">Bu sürüm için not eklenmemiş.</p>';
+      }
+      const lines = md.replace(/\r\n/g, '\n').split('\n');
+      let html = '';
+      let inList = false;
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          if (inList) { html += '</ul>'; inList = false; }
+          continue;
+        }
+        const heading = line.match(/^#{1,4}\s+(.+)/);
+        const bullet = line.match(/^[-*•]\s+(.+)/);
+
+        if (heading) {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += `<h4>${renderInline(heading[1])}</h4>`;
+        } else if (bullet) {
+          if (!inList) { html += '<ul>'; inList = true; }
+          html += `<li>${renderInline(bullet[1])}</li>`;
+        } else {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += `<p>${renderInline(line)}</p>`;
+        }
+      }
+      if (inList) html += '</ul>';
+      return html;
+    }
+
+    // --- Repo Bilgisi Çözümleme ---
+    function resolveRepo() {
+      const params = new URLSearchParams(window.location.search);
+      const qRepo = params.get('repo');
+      if (qRepo && /^[\w.-]+\/[\w.-]+$/.test(qRepo)) {
+        const [owner, repo] = qRepo.split('/');
+        return { owner, repo };
+      }
+
+      const host = window.location.hostname;
+      if (host.endsWith('.github.io')) {
+        const owner = host.replace('.github.io', '');
+        const parts = window.location.pathname.split('/').filter(Boolean);
+        const repo = parts[0] || `${owner}.github.io`;
+        return { owner, repo };
+      }
+
+      return { owner: CONFIG.owner, repo: CONFIG.repo };
+    }
+
+    // --- Kart Şablonu ---
+    function createReleaseCard(release, isLatest) {
+      const apks = release.assets.filter(a => a.name.toLowerCase().endsWith('.apk'));
+      const totalDownloads = apks.reduce((sum, a) => sum + (a.download_count || 0), 0);
+      const title = escapeHtml(release.name || release.tag_name);
+      const tag = escapeHtml(release.tag_name);
+
+      const apkItemsHtml = apks.map(apk => `
+        <div class="apk-item">
+          <div class="apk-info">
+            <div class="apk-name">${escapeHtml(apk.name)}</div>
+            <div class="apk-stats">${formatBytes(apk.size)} • ${(apk.download_count || 0).toLocaleString('tr-TR')} indirme</div>
+          </div>
+          <a class="download-btn" href="${escapeHtml(apk.browser_download_url)}" download>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            APK İndir
+          </a>
+        </div>
+      `).join('');
+
+      return `
+        <article class="card ${isLatest ? 'latest' : ''}">
+          <div class="card-header">
+            <h2 class="release-title">${title}</h2>
+            <div class="badges">
+              ${isLatest ? '<span class="badge latest">En Güncel</span>' : ''}
+              ${release.prerelease ? '<span class="badge prerelease">Beta / Test</span>' : ''}
+              <span class="badge">${tag}</span>
+            </div>
+          </div>
+          <div class="meta">
+            <span>Yayın tarihi: ${formatDate(release.published_at)}</span>
+            <span>Toplam: ${totalDownloads.toLocaleString('tr-TR')} indirme</span>
+          </div>
+          <div class="notes">${parseMarkdown(release.body)}</div>
+          <div class="apk-list">${apkItemsHtml}</div>
+        </article>
+      `;
+    }
+
+    function renderReleases(filterText = '') {
+      const container = document.getElementById('appContent');
+      const query = filterText.trim().toLowerCase();
+
+      const withApks = allReleases.filter(r =>
+        Array.isArray(r.assets) && r.assets.some(a => a.name.toLowerCase().endsWith('.apk'))
+      );
+
+      if (withApks.length === 0) {
+        container.innerHTML = `
+          <div class="state-box">
+            <h3>Henüz APK dosyası bulunamadı</h3>
+            <p><strong>${escapeHtml(activeRepo.owner)}/${escapeHtml(activeRepo.repo)}</strong> reposunun <em>Releases</em> bölümüne bir <code>.apk</code> dosyası yüklediğinde burada otomatik görünecek.</p>
+          </div>`;
+        return;
+      }
+
+      const filtered = query
+        ? withApks.filter(r => {
+            const hay = [
+              r.name, r.tag_name, r.body,
+              ...r.assets.map(a => a.name)
+            ].join(' ').toLowerCase();
+            return hay.includes(query);
+          })
+        : withApks;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="state-box">
+            <h3>Eşleşen sürüm bulunamadı</h3>
+            <p>"${escapeHtml(filterText)}" araması için sonuç yok.</p>
+          </div>`;
+        return;
+      }
+
+      const latestRelease = !query
+        ? (filtered.find(r => !r.prerelease) || filtered[0])
+        : null;
+
+      let html = '';
+      if (latestRelease) {
+        html += `<div class="section-title">En Güncel Sürüm</div>`;
+        html += createReleaseCard(latestRelease, true);
+
+        const others = filtered.filter(r => r.id !== latestRelease.id);
+        if (others.length > 0) {
+          html += `<div class="section-title">Diğer Sürümler (${others.length})</div>`;
+          html += others.map(r => createReleaseCard(r, false)).join('');
+        }
+      } else {
+        html += `<div class="section-title">Arama Sonuçları (${filtered.length})</div>`;
+        html += filtered.map(r => createReleaseCard(r, false)).join('');
+      }
+
+      container.innerHTML = html;
+    }
+
+    // --- GitHub API Çağrısı ---
+    async function loadReleases(forceRefresh = false) {
+      const container = document.getElementById('appContent');
+      activeRepo = resolveRepo();
+
+      document.title = CONFIG.siteTitle;
+      document.getElementById('siteTitle').textContent = CONFIG.siteTitle;
+      document.getElementById('siteSubtitle').textContent = CONFIG.siteSubtitle;
+
+      const repoUrl = `https://github.com/${activeRepo.owner}/${activeRepo.repo}/releases`;
+      document.getElementById('footerInfo').innerHTML =
+        `Kaynak: <a href="${escapeHtml(repoUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(activeRepo.owner)}/${escapeHtml(activeRepo.repo)}</a>`;
+
+      const cacheKey = `apk_releases_${activeRepo.owner}_${activeRepo.repo}`;
+      if (!forceRefresh) {
+        try {
+          const cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
+          if (cached && Date.now() - cached.time < CACHE_TTL_MS) {
+            allReleases = cached.data;
+            renderReleases(document.getElementById('searchInput').value);
+            return;
+          }
+        } catch {}
+      }
+
+      container.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>';
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(activeRepo.owner)}/${encodeURIComponent(activeRepo.repo)}/releases?per_page=30`;
+        const res = await fetch(apiUrl, {
+          headers: { 'Accept': 'application/vnd.github+json' }
+        });
+
+        if (res.status === 404) {
+          throw new Error('Repo bulunamadı. Repo adının doğru ve herkese açık (Public) olduğundan emin ol.');
+        }
+        if (res.status === 403) {
+          throw new Error('GitHub API saatlik istek limiti doldu. Birkaç dakika sonra tekrar dene.');
+        }
+        if (!res.ok) {
+          throw new Error(`GitHub API hatası (${res.status}).`);
+        }
+
+        allReleases = await res.json();
+        try {
+          sessionStorage.setItem(cacheKey, JSON.stringify({ time: Date.now(), data: allReleases }));
+        } catch {}
+
+        renderReleases(document.getElementById('searchInput').value);
+        if (forceRefresh) showToast('Sürümler güncellendi.');
+      } catch (err) {
+        container.innerHTML = `
+          <div class="state-box error">
+            <h3>Sürümler Yüklenemedi</h3>
+            <p>${escapeHtml(err.message || 'İnternet bağlantını kontrol et.')}</p>
+          </div>`;
+      }
+    }
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      renderReleases(e.target.value);
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+      loadReleases(true);
+    });
+
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      const shareData = { title: CONFIG.siteTitle, url: window.location.href };
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else {
+          await navigator.clipboard.writeText(window.location.href);
+          showToast('Bağlantı kopyalandı!');
+        }
+      } catch {}
+    });
+
+    loadReleases();
+  </script>
+</body>
+</html>
